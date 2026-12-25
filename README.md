@@ -2,10 +2,11 @@
 
 | Folder | What goes in it |
 |---|---|
-| `documents/guide` | Setup, architecture and working notes |
-| `documents/sow` | Statement of work |
-| `documents/design` | Saved screens, style rules, change log |
-| `documents/product` | Features and roadmap |
-| `documents/security` | Security and privacy checklist |
-| `documents/release` | Store listing and launch checklist |
+| `agents/guide` | Architecture and brand asset notes |
+| `agents/sow` | Statement of work |
+| `agents/design` | Style rules, screen list, change log |
+| `agents/product` | Features and roadmap |
+| `agents/security` | Security and privacy checklist |
+| `agents/release` | Store listing and launch checklist |
+| `documents/design/screens` | Saved design screens |
 | `public` | Logo and other brand assets |
