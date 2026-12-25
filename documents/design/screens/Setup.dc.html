@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set up</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap">
+<style>body{margin:0}
+a{color:#1F6B4A}a:hover{color:#14492F}
+button{font-family:Inter,system-ui,sans-serif;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes draw{from{stroke-dasharray:0 100}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes growUp{from{transform:scaleY(0)}}
+@keyframes sheet{from{transform:translateY(100%)}}
+@keyframes pop{from{transform:scale(.4)}60%{transform:scale(1.2)}}
+@keyframes pulse{50%{transform:scale(1.15)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes burst{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(var(--x),var(--y))}}
+.rise{animation:rise .5s ease-out backwards}
+.d1{animation-delay:.07s}.d2{animation-delay:.14s}.d3{animation-delay:.21s}.d4{animation-delay:.28s}.d5{animation-delay:.35s}
+.arc{animation:draw 1.1s ease-out backwards;transition:stroke-dasharray .6s}
+.bar{transform-origin:left;animation:grow .9s ease-out backwards;transition:width .5s}
+.col{transform-origin:bottom;animation:growUp .8s ease-out backwards}
+.press{transition:transform .15s}.press:active{transform:scale(.96)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.tab{color:#4A554D}.tab:hover{color:#27473A}
+.tab .pill,.tab[aria-current] .pill{background:transparent;color:inherit;animation:none}
+.tab[aria-current]{color:#27473A;font-weight:700}
+.tab[aria-current] span:last-child{border-bottom:3px solid #B4530F;padding-bottom:1px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;background:#F3EEE2;color:#14231C;font-family:Inter,system-ui,sans-serif"><svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.22;z-index:10"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2"/><feColorMatrix values="0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .22 0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}"><div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:36px 20px 24px;animation:rise .35s"><div class="rise"><div style="font-size:13px;color:#55635B">{{ step1 }}</div><h1 style="margin:6px 0 8px;font-size:28px;font-family:Lora,Georgia,serif">What describes you?</h1><p style="margin:0;font-size:14px;line-height:1.5;color:#55635B">We set up your home screen to match. You can change this later.</p></div><div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px"><sc-for list="{{ roles }}" as="o" hint-placeholder-count="4"><button class="press" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height:56px;border-radius:8px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;border:1px solid #7D8B83;background:{{ o.bg }};color:{{ o.fg }}"><span>{{ o.name }}</span><span>{{ o.mark }}</span></button></sc-for></div><label for="r" style="font-size:13px;font-weight:600">Or type your own</label><input id="r" type="text" value="{{ own }}" onChange="{{ typeOwn }}" placeholder="e.g. Photographer, homemaker" style="min-height:48px;border:1px solid #7D8B83;border-radius:14px;padding:0 14px;font:400 15px Inter,sans-serif"><div style="flex:1"></div><button class="press" onClick="{{ next }}" style="min-height:52px;border:0;border-radius:8px;background:#27473A;color:#FFFFFF;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none">Continue</button></div></sc-if>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:36px 20px 24px;animation:rise .35s"><div class="rise"><div style="font-size:13px;color:#55635B">{{ step2 }}</div><h1 style="margin:6px 0 8px;font-size:28px;font-family:Lora,Georgia,serif">What do you want to track?</h1><p style="margin:0;font-size:14px;line-height:1.5;color:#55635B">We picked some to start with. Change any of them.</p></div><sc-for list="{{ focus }}" as="o" hint-placeholder-count="4"><button class="press" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height:56px;border-radius:8px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;border:1px solid #7D8B83;background:{{ o.bg }};color:{{ o.fg }}"><span>{{ o.name }}</span><span>{{ o.mark }}</span></button></sc-for><div style="flex:1"></div><sc-if value="{{ isDev }}" hint-placeholder-val="{{ false }}"><button class="press" onClick="{{ next }}" style="min-height:52px;border:0;border-radius:8px;background:#27473A;color:#FFFFFF;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none">Continue</button></sc-if><sc-if value="{{ notDev }}" hint-placeholder-val="{{ true }}"><sc-if value="{{ isFree }}" hint-placeholder-val="{{ false }}"><a href="YearGoals.dc.html" style="min-height:52px;border:0;border-radius:8px;background:#27473A;color:#FFFFFF;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none">Set my year goals</a></sc-if><sc-if value="{{ isOther }}" hint-placeholder-val="{{ true }}"><a href="GoalBuilder.dc.html" style="min-height:52px;border:0;border-radius:8px;background:#27473A;color:#FFFFFF;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none">Create my first goal</a></sc-if></sc-if><button onClick="{{ prev }}" style="min-height:44px;border:0;background:none;color:#55635B">Back</button></div></sc-if>
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}"><div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:36px 20px 24px;animation:rise .35s"><div class="rise"><div style="font-size:13px;color:#55635B">Step 3 of 3</div><h1 style="margin:6px 0 8px;font-size:28px;font-family:Lora,Georgia,serif">Connect GitHub?</h1><p style="margin:0;font-size:14px;line-height:1.5;color:#55635B">Optional. See your commits, issues and pull requests next to your goals.</p></div><div class="rise " style="background:#FFFDF7;box-shadow:inset 0 0 0 1px #DDD3BD,2px 3px 0 rgba(90,70,40,.12);border-radius:10px;padding:16px;"><div style="font-size:13px;line-height:1.6"><strong>You choose the repositories.</strong><br>Access is read-only. It can read code in those repositories, but the app only uses activity details.<br>Your sign-in token stays on this device.</div></div><div style="flex:1"></div><a href="DevHome.dc.html" style="min-height:52px;border:0;border-radius:8px;background:#27473A;color:#FFFFFF;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none">Connect GitHub</a><a href="DevHome.dc.html" style="min-height:48px;display:flex;align-items:center;justify-content:center;color:#27473A;font-weight:600;text-decoration:none">Skip for now</a><button onClick="{{ prev }}" style="min-height:44px;border:0;background:none;color:#55635B">Back</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { step: 1, role: 'Freelancer', own: '', picked: null };
+  renderVals() {
+    const s = this.state;
+    const role = s.own.trim() ? 'Something else' : s.role;
+    const dev = role === 'Developer';
+    const defaults = { Freelancer: ['Income', 'Clients', 'Money'], 'Sales person': ['Sales target', 'Follow-ups'], 'Business owner': ['Revenue', 'Customers', 'Money'], Developer: ['Coding projects', 'Health and fitness', 'Money'], Student: ['Study', 'Sleep', 'Money'], Employee: ['Health and fitness', 'Money', 'Sleep'], 'Something else': ['Money'] };
+    const picked = s.picked || defaults[role];
+    const opt = (name, on, pick) => ({ name, on, pick, mark: on ? '✓' : '', bg: on ? '#27473A' : '#FFFDF7', fg: on ? '#FFFFFF' : '#14231C' });
+    const roles = Object.keys(defaults).map((r) => opt(r, role === r, () => this.setState({ role: r, own: '', picked: null })));
+    const names = [...new Set(defaults[role].concat(['Money', 'Health and fitness', 'Sleep', 'Reading']))].slice(0, 6);
+    const focus = names.map((n) => opt(n, picked.includes(n), () => this.setState({ picked: picked.includes(n) ? picked.filter((x) => x !== n) : [...picked, n] })));
+    return { roles, focus, isDev: dev, notDev: !dev, isFree: role === 'Freelancer', isOther: !dev && role !== 'Freelancer', own: s.own, typeOwn: (e) => this.setState({ own: e.target.value, picked: null }), s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, step1: 'Step 1 of ' + (dev ? 3 : 2), step2: 'Step 2 of ' + (dev ? 3 : 2),
+      next: () => this.setState({ step: s.step + 1 }), prev: () => this.setState({ step: s.step - 1 }) };
+  }
+}
+</script>
+</body>
+</html>

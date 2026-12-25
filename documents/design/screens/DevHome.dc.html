@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home for developers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap">
+<style>body{margin:0}
+a{color:#1F6B4A}a:hover{color:#14492F}
+button{font-family:Inter,system-ui,sans-serif;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes draw{from{stroke-dasharray:0 100}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes growUp{from{transform:scaleY(0)}}
+@keyframes sheet{from{transform:translateY(100%)}}
+@keyframes pop{from{transform:scale(.4)}60%{transform:scale(1.2)}}
+@keyframes pulse{50%{transform:scale(1.15)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes burst{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(var(--x),var(--y))}}
+.rise{animation:rise .5s ease-out backwards}
+.d1{animation-delay:.07s}.d2{animation-delay:.14s}.d3{animation-delay:.21s}.d4{animation-delay:.28s}.d5{animation-delay:.35s}
+.arc{animation:draw 1.1s ease-out backwards;transition:stroke-dasharray .6s}
+.bar{transform-origin:left;animation:grow .9s ease-out backwards;transition:width .5s}
+.col{transform-origin:bottom;animation:growUp .8s ease-out backwards}
+.press{transition:transform .15s}.press:active{transform:scale(.96)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.tab{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;text-decoration:none;color:#C8D9CF}
+.tab:hover{color:#FFFFFF}
+.tab .pill{width:44px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .15s}
+.tab:active .pill{transform:scale(.88)}
+.tab[aria-current]{color:#FFFFFF;font-weight:600}
+.tab[aria-current] .pill{background:#E9D9A6;color:#27473A;animation:pop .45s ease-out}
+.quick summary{list-style:none;cursor:pointer}
+.quick summary::-webkit-details-marker{display:none}
+.quick summary svg{transition:transform .25s}
+.quick[open] summary svg{transform:rotate(45deg)}
+.quick[open] .menu a{animation:rise .3s ease-out backwards}
+.quick[open] .menu a:nth-child(2){animation-delay:.05s}
+.quick[open] .menu a:nth-child(3){animation-delay:.1s}
+
+.tab{color:#4A554D}.tab:hover{color:#27473A}
+.tab .pill,.tab[aria-current] .pill{background:transparent;color:inherit;animation:none}
+.tab[aria-current]{color:#27473A;font-weight:700}
+.tab[aria-current] span:last-child{border-bottom:3px solid #B4530F;padding-bottom:1px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;background:#F3EEE2;color:#14231C;font-family:Inter,system-ui,sans-serif"><svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.22;z-index:10"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2"/><feColorMatrix values="0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .22 0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:24px 18px 14px"><div class="rise" style="display:flex;justify-content:space-between;align-items:center">
+<div><div style="font-size:13px;color:#55635B">Friday, 25 December</div><h1 style="margin:2px 0 0;font-size:27px;font-family:Lora,Georgia,serif">Good morning</h1></div>
+<div style="display:flex;align-items:center;gap:6px;background:#F6E3CC;color:#8A3D0C;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600"><span style="display:flex;animation:pulse 1.6s infinite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2-5 0 2 1 3 2 3 1-3 0-6 2-9z"/></svg></span>6-day streak</div>
+<a href="Settings.dc.html" aria-label="Settings" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#FFFDF7;box-shadow:inset 0 0 0 1px #DDD3BD,2px 3px 0 rgba(90,70,40,.12);color:#27473A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></a>
+</div>
+<div class="rise d1" style="background:#27473A;color:#FFFFFF;border-radius:10px;padding:18px;display:flex;align-items:center;gap:18px"><div style="position:relative;width:112px;height:112px;flex:none">
+<svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="Average goal progress 63%" style="transform:rotate(-90deg)"><circle cx="56.0" cy="56.0" r="50.0" fill="none" stroke="#2C5B44" stroke-width="12"/><circle class="arc" cx="56.0" cy="56.0" r="50.0" fill="none" stroke="#E9D9A6" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="63 100"/></svg>
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column"><span style="font-size:28px;font-weight:700;font-family:Lora,Georgia,serif">63%</span><span style="font-size:11px">goals</span></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font:600 17px Lora,Georgia,serif">6 days left in December</div><div style="font-size:13px;line-height:1.5;color:#D5E6DC">You can spend about ₹2,100 a day and stay in budget.</div></div></div>
+<a class="rise d2 press" href="Code.dc.html" style="background:#33343A;color:#FFFFFF;border-radius:10px;padding:14px 16px;text-decoration:none;display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:#E9D9A6;color:#33343A;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">Code this week: 21 commits</span><span style="font-size:12px;color:#C8CEE6">api-service is quiet for 12 days</span></span><span style="font-size:12px;font-weight:600;color:#E9D9A6">Open</span></a>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px">
+<a class="rise d2 press" href="Spending.dc.html" style="background:#FFFDF7;box-shadow:inset 0 0 0 1px #DDD3BD,2px 3px 0 rgba(90,70,40,.12);border-radius:10px;padding:14px;text-decoration:none;color:#14231C;display:flex;flex-direction:column;gap:8px"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:#E3E7EA;color:#2F5FA8;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span><span style="font-size:12px;color:#55635B">Spent of ₹40,000</span><span style="font-size:21px;font-weight:700;font-family:Lora,Georgia,serif">₹27,400</span><div style="height:8px;border-radius:4px;background:#E7DFCC;overflow:hidden"><div class="bar" style="width:69%;height:8px;border-radius:4px;background:#2F5FA8"></div></div></a>
+<a class="rise d3 press" href="Insights.dc.html" style="background:#F6E3CC;border-radius:10px;padding:14px;text-decoration:none;color:#14231C;display:flex;flex-direction:column;gap:8px"><span style="width:40px;height:40px;flex:none;border-radius:12px;background:#FFFDF7;box-shadow:inset 0 0 0 1px #DDD3BD,2px 3px 0 rgba(90,70,40,.12);color:#8A3D0C;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z"/></svg></span><span style="font-size:12px;color:#8A3D0C">Needs attention</span><span style="font-size:21px;font-weight:700;font-family:Lora,Georgia,serif">Sleep</span><span style="font-size:12px">9 of 25 nights</span></a>
+</div>
+<div class="rise d4" style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:17px;font-family:Lora,Georgia,serif">Today's check-in</h2><span style="font-size:13px;color:#55635B">{{ count }} of 3 done</span></div>
+<div class="rise d5" style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="3">
+<button class="press" onClick="{{ item.toggle }}" aria-pressed="{{ item.done }}" style="min-height:56px;border:0;border-radius:8px;background:#FFFDF7;box-shadow:inset 0 0 0 1px #DDD3BD,2px 3px 0 rgba(90,70,40,.12);padding:0 16px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:500;color:#14231C">
+<span>{{ item.label }}</span>
+<sc-if value="{{ item.done }}" hint-placeholder-val="{{ false }}"><span style="width:28px;height:28px;border-radius:14px;background:#1F6B4A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;animation:pop .4s ease-out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12l5 5 9-10"/></svg></span></sc-if>
+<sc-if value="{{ item.open }}" hint-placeholder-val="{{ true }}"><span style="width:24px;height:24px;border-radius:14px;border:2px solid #7D8B83"></span></sc-if>
+</button></sc-for></div>
+<sc-if value="{{ all }}" hint-placeholder-val="{{ false }}"><div role="status" style="position:absolute;left:18px;right:18px;bottom:112px;background:#27473A;color:#FFFFFF;border-radius:8px;padding:14px;text-align:center;font-size:14px;font-weight:600;animation:rise .4s">All done today. 7-day streak!
+<sc-for list="{{ bits }}" as="b" hint-placeholder-count="0"><span aria-hidden="true" style="position:absolute;left:50%;top:0;width:8px;height:8px;border-radius:2px;background:{{ b.c }};--x:{{ b.x }};--y:{{ b.y }};animation:burst 1.1s ease-out forwards;opacity:0"></span></sc-for></div></sc-if></div><nav aria-label="Main" style="flex:none;position:relative;padding:0;background:#FFFDF7;border-top:1px solid #DDD3BD">
+<div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));align-items:start;padding:6px 8px 14px"><a class="tab" href="DevHome.dc.html" aria-current="page"><span class="pill"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></a><a class="tab" href="Goals.dc.html"><span class="pill"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><span>Goals</span></a><details class="quick" style="display:flex;justify-content:center">
+<summary aria-label="Quick add" style="width:60px;height:60px;margin:-26px auto 0;border-radius:30px;background:#27473A;color:#FFFDF7;border:4px solid #F3EEE2;display:flex;align-items:center;justify-content:center"><svg class="" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+<div class="menu" style="position:absolute;left:0;right:0;bottom:100px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:5"><a href="Spending.dc.html" style="min-height:48px;display:flex;align-items:center;justify-content:center;padding:0 18px;border-radius:8px;background:#FFFDF7;box-shadow:inset 0 0 0 1px #DDD3BD,2px 3px 0 rgba(90,70,40,.12);color:#27473A;font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 8px 20px rgba(15,61,42,.28)">Add expense</a><a href="Earnings.dc.html" style="min-height:48px;display:flex;align-items:center;justify-content:center;padding:0 18px;border-radius:8px;background:#FFFDF7;box-shadow:inset 0 0 0 1px #DDD3BD,2px 3px 0 rgba(90,70,40,.12);color:#27473A;font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 8px 20px rgba(15,61,42,.28)">Add income</a><a href="GoalBuilder.dc.html" style="min-height:48px;display:flex;align-items:center;justify-content:center;padding:0 18px;border-radius:8px;background:#FFFDF7;box-shadow:inset 0 0 0 1px #DDD3BD,2px 3px 0 rgba(90,70,40,.12);color:#27473A;font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 8px 20px rgba(15,61,42,.28)">New goal</a></div></details><a class="tab" href="Spending.dc.html"><span class="pill"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span><span>Money</span></a><a class="tab" href="Insights.dc.html"><span class="pill"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span>Insights</span></a></div></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { done: { walk: true } };
+  renderVals() {
+    const d = this.state.done;
+    const items = [['walk','30-minute walk'],['read','Read 10 pages'],['sleep','Lights off by 11 pm']].map(([id, label]) => ({ label, done: !!d[id], open: !d[id], toggle: () => this.setState({ done: { ...d, [id]: !d[id] } }) }));
+    const count = items.filter((i) => i.done).length;
+    const bits = Array.from({ length: 18 }, (_, i) => ({ c: ['#E9D9A6','#F2A65A','#8FB4F0'][i % 3], x: ((i - 8.5) * 19) + 'px', y: (-40 - (i * 37) % 90) + 'px' }));
+    return { items, count, all: count === 3, bits };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap">
+<style>body{margin:0}
+a{color:#1F6B4A}a:hover{color:#14492F}
+button{font-family:Inter,system-ui,sans-serif;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes draw{from{stroke-dasharray:0 100}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes growUp{from{transform:scaleY(0)}}
+@keyframes sheet{from{transform:translateY(100%)}}
+@keyframes pop{from{transform:scale(.4)}60%{transform:scale(1.2)}}
+@keyframes pulse{50%{transform:scale(1.15)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes burst{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(var(--x),var(--y))}}
+.rise{animation:rise .5s ease-out backwards}
+.d1{animation-delay:.07s}.d2{animation-delay:.14s}.d3{animation-delay:.21s}.d4{animation-delay:.28s}.d5{animation-delay:.35s}
+.arc{animation:draw 1.1s ease-out backwards;transition:stroke-dasharray .6s}
+.bar{transform-origin:left;animation:grow .9s ease-out backwards;transition:width .5s}
+.col{transform-origin:bottom;animation:growUp .8s ease-out backwards}
+.press{transition:transform .15s}.press:active{transform:scale(.96)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.tab{color:#4A554D}.tab:hover{color:#27473A}
+.tab .pill,.tab[aria-current] .pill{background:transparent;color:inherit;animation:none}
+.tab[aria-current]{color:#27473A;font-weight:700}
+.tab[aria-current] span:last-child{border-bottom:3px solid #B4530F;padding-bottom:1px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;background:#F3EEE2;color:#14231C;font-family:Inter,system-ui,sans-serif"><svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.22;z-index:10"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2"/><feColorMatrix values="0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .22 0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:40px 24px 28px;background:#F3EEE2;color:#1E2B23">
+<div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600"><svg role="img" aria-label="Indev Digital" width="28" height="28" viewBox="0 0 64 64" fill="none" class="">
+<rect x="11.5" y="25" width="8" height="28" rx="4" fill="#08080A"/>
+<circle cx="38.5" cy="39" r="10" stroke="#08080A" stroke-width="8"/>
+<rect x="44.5" y="11" width="8" height="42" rx="4" fill="#08080A"/>
+<rect x="11.5" y="11" width="8" height="8" rx="2" fill="#16A34A"/>
+</svg><span>by Indev Digital</span></div><div style="position:relative;width:220px;height:220px;margin:0 auto;animation:float 4s ease-in-out infinite"><svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true" style="position:absolute;left:0.0px;top:0.0px;transform:rotate(-90deg)"><circle cx="110.0" cy="110.0" r="102.0" fill="none" stroke="#E7DFCC" stroke-width="14"/><circle class="arc" cx="110.0" cy="110.0" r="102.0" fill="none" stroke="#27473A" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="80 100" style="animation-delay:0s;animation-duration:1.6s"/></svg><svg width="172" height="172" viewBox="0 0 172 172" aria-hidden="true" style="position:absolute;left:24.0px;top:24.0px;transform:rotate(-90deg)"><circle cx="86.0" cy="86.0" r="78.0" fill="none" stroke="#E7DFCC" stroke-width="14"/><circle class="arc" cx="86.0" cy="86.0" r="78.0" fill="none" stroke="#B4530F" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="65 100" style="animation-delay:0.25s;animation-duration:1.6s"/></svg><svg width="124" height="124" viewBox="0 0 124 124" aria-hidden="true" style="position:absolute;left:48.0px;top:48.0px;transform:rotate(-90deg)"><circle cx="62.0" cy="62.0" r="54.0" fill="none" stroke="#E7DFCC" stroke-width="14"/><circle class="arc" cx="62.0" cy="62.0" r="54.0" fill="none" stroke="#2F5FA8" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="50 100" style="animation-delay:0.5s;animation-duration:1.6s"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#27473A"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span></div>
+<div class="rise d2" style="display:flex;flex-direction:column;gap:12px"><div style="font:700 18px Lora,Georgia,serif;color:#27473A">Inkling Diary · Goals and money</div><h1 style="margin:0;font-size:38px;line-height:1.1;font-family:Lora,Georgia,serif">Your goals.<br>Your data.</h1><p style="margin:0;font-size:15px;line-height:1.6;color:#3F4D45">Track goals and spending, and see where to improve. Free to use.</p>
+<div style="display:flex;gap:10px;background:#FFFDF7;box-shadow:inset 0 0 0 1px #DDD3BD,2px 3px 0 rgba(90,70,40,.12);border-radius:8px;padding:14px;font-size:13px;line-height:1.5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Saved on your device and, if you sign in, in a private folder in your Google Drive. We run no server.</span></div></div>
+<div class="rise d4" style="display:flex;flex-direction:column;gap:10px">
+<a class="press" href="Setup.dc.html" style="min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#27473A;color:#FFFFFF;font-weight:600;text-decoration:none">Continue with Google</a>
+<a class="press" href="Setup.dc.html" style="min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid #27473A;color:#27473A;font-weight:600;text-decoration:none">Use without signing in</a></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

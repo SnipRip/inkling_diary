@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Year goals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap">
+<style>body{margin:0}
+a{color:#1F6B4A}a:hover{color:#14492F}
+button{font-family:Inter,system-ui,sans-serif;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes draw{from{stroke-dasharray:0 100}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes growUp{from{transform:scaleY(0)}}
+@keyframes sheet{from{transform:translateY(100%)}}
+@keyframes pop{from{transform:scale(.4)}60%{transform:scale(1.2)}}
+@keyframes pulse{50%{transform:scale(1.15)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes burst{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(var(--x),var(--y))}}
+.rise{animation:rise .5s ease-out backwards}
+.d1{animation-delay:.07s}.d2{animation-delay:.14s}.d3{animation-delay:.21s}.d4{animation-delay:.28s}.d5{animation-delay:.35s}
+.arc{animation:draw 1.1s ease-out backwards;transition:stroke-dasharray .6s}
+.bar{transform-origin:left;animation:grow .9s ease-out backwards;transition:width .5s}
+.col{transform-origin:bottom;animation:growUp .8s ease-out backwards}
+.press{transition:transform .15s}.press:active{transform:scale(.96)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.tab{color:#4A554D}.tab:hover{color:#27473A}
+.tab .pill,.tab[aria-current] .pill{background:transparent;color:inherit;animation:none}
+.tab[aria-current]{color:#27473A;font-weight:700}
+.tab[aria-current] span:last-child{border-bottom:3px solid #B4530F;padding-bottom:1px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;background:#F3EEE2;color:#14231C;font-family:Inter,system-ui,sans-serif"><svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.22;z-index:10"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2"/><feColorMatrix values="0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .22 0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:24px 18px 14px"><div class="rise" style="display:flex;gap:12px;align-items:center"><a href="Setup.dc.html" aria-label="Back" style="width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#FFFDF7;box-shadow:inset 0 0 0 1px #DDD3BD,2px 3px 0 rgba(90,70,40,.12);color:#27473A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M15 5l-7 7 7 7"/></svg></a><div><h1 style="margin:0;font-size:24px;font-family:Lora,Georgia,serif">Your 2027 goals</h1><div style="font-size:12px;color:#55635B">Freelancer · sample view at end of April</div></div></div><div class="rise d1" style="background:#FFFDF7;box-shadow:inset 0 0 0 1px #DDD3BD,2px 3px 0 rgba(90,70,40,.12);border-radius:10px;padding:16px;"><div style="display:flex;gap:14px;align-items:center"><div style="position:relative;width:88px;height:88px;flex:none"><svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="Income progress" style="transform:rotate(-90deg)"><circle cx="44" cy="44" r="38" fill="none" stroke="#E7DFCC" stroke-width="10"/><circle class="arc" cx="44" cy="44" r="38" fill="none" stroke="#1F6B4A" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ idash }}"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:600">{{ ip }}%</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;color:#55635B">Income</span><span style="font-size:26px;font-weight:700;font-family:Lora,Georgia,serif">{{ income }}</span><span style="font-size:12px;color:#55635B">of ₹6,00,000</span></div></div>
+<p style="margin:12px 0;font-size:13px;line-height:1.5">{{ inote }}</p><button class="press" onClick="{{ pay }}" style="min-height:48px;border:0;border-radius:14px;background:#27473A;color:#FFFFFF;font-weight:600;font-size:14px;width:100%">Log ₹10,000 payment (sample)</button></div><div class="rise d2" style="background:#FFFDF7;box-shadow:inset 0 0 0 1px #DDD3BD,2px 3px 0 rgba(90,70,40,.12);border-radius:10px;padding:16px;"><div style="display:flex;gap:14px;align-items:center"><div style="position:relative;width:88px;height:88px;flex:none"><svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="Clients progress" style="transform:rotate(-90deg)"><circle cx="44" cy="44" r="38" fill="none" stroke="#E7DFCC" stroke-width="10"/><circle class="arc" cx="44" cy="44" r="38" fill="none" stroke="#2F5FA8" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ cdash }}"/></svg><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:600">{{ cp }}%</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;color:#55635B">Clients</span><span style="font-size:26px;font-weight:700;font-family:Lora,Georgia,serif">{{ clients }}</span><span style="font-size:12px;color:#55635B">of at least 10</span></div></div>
+<p style="margin:12px 0;font-size:13px;line-height:1.5">{{ cnote }}</p><button class="press" onClick="{{ win }}" style="min-height:48px;border:0;border-radius:14px;background:#27473A;color:#FFFFFF;font-weight:600;font-size:14px;width:100%">Add a client</button></div><a class="press" href="Earnings.dc.html" style="flex:none;min-height:52px;border-radius:8px;background:#1F6B4A;color:#FFFFFF;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none">See earnings and estimate</a><a class="rise d3 press" href="GoalBuilder.dc.html" style="min-height:52px;border-radius:8px;border:1px solid #27473A;color:#27473A;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none">Add another goal</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { income: 180000, clients: 4 };
+  renderVals() {
+    const { income, clients } = this.state;
+    const money = (n) => '₹' + n.toLocaleString('en-IN');
+    const ip = Math.min(100, Math.round(income / 6000)), cp = Math.min(100, clients * 10);
+    const gap = 200000 - income;
+    const inote = income >= 600000 ? 'Year goal reached.' : (gap > 0 ? money(gap) + ' behind pace. ' : 'On pace. ') + 'You need about ' + money(Math.ceil((600000 - income) / 8)) + ' a month from May.';
+    const cnote = clients >= 10 ? 'Year goal reached.' : (clients >= 10 * 4 / 12 ? 'On pace. ' : 'Behind pace. ') + (10 - clients) + ' more to win in 8 months.';
+    return { income: money(income), clients, ip, cp, idash: ip + ' 100', cdash: cp + ' 100', inote, cnote,
+      pay: () => this.setState({ income: income + 10000 }), win: () => this.setState({ clients: clients + 1 }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loading</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}a{color:#27473A}a:hover{color:#27473A}
+.indev-intro {
+  overflow: visible;
+  animation: indev-intro-fade 1.5s linear infinite both;
+}
+
+.indev-intro-part {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation-duration: 1.5s;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.indev-intro-dot {
+  animation-name: indev-intro-dot;
+}
+
+.indev-intro-i-stem {
+  animation-name: indev-intro-rise;
+}
+
+.indev-intro-d-bowl {
+  transform-origin: 50% 50%;
+  animation-name: indev-intro-pop;
+}
+
+.indev-intro-d-stem {
+  animation-name: indev-intro-rise-late;
+}
+
+@keyframes indev-intro-dot {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  6% {
+    opacity: 1;
+  }
+  20% {
+    transform: translateY(0) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  25% {
+    transform: translateY(0) scale(1.35, 0.65);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  36% {
+    transform: translateY(-9px) scale(0.94, 1.08);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  46% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(0) scale(1.12, 0.88);
+  }
+  56%,
+  86% {
+    opacity: 1;
+    transform: translateY(0) scale(1, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes indev-intro-rise {
+  0%,
+  22% {
+    opacity: 0;
+    transform: scaleY(0);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  34% {
+    opacity: 1;
+    transform: scaleY(1.06);
+  }
+  40%,
+  86% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes indev-intro-pop {
+  0%,
+  34% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-90deg);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  46% {
+    opacity: 1;
+    transform: scale(1.1) rotate(0deg);
+  }
+  54%,
+  86% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes indev-intro-rise-late {
+  0%,
+  42% {
+    opacity: 0;
+    transform: scaleY(0);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  56% {
+    opacity: 1;
+    transform: scaleY(1.05);
+  }
+  62%,
+  86% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes indev-intro-fade {
+  0%,
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes indev-intro-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Reduced motion: the whole mark stays put; only the dot fades gently so it still reads as busy. */
+@media (prefers-reduced-motion: reduce) {
+  .indev-intro,
+  .indev-intro-part {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .indev-intro-dot {
+    animation: indev-intro-dot-pulse 1.6s ease-in-out infinite;
+  }
+}</style>
+</helmet>
+<a href="Welcome.dc.html" aria-label="Loading. Continue to sign in" style="width:390px;height:844px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#F3EEE2;color:#3F4D45;text-decoration:none;font-family:Inter,system-ui,sans-serif"><svg aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.22;z-index:10"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2"/><feColorMatrix values="0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .22 0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+<svg role="img" aria-label="Indev Digital" width="88" height="88" viewBox="0 0 64 64" fill="none" class="indev-intro">
+<rect class="indev-intro-part indev-intro-i-stem" x="11.5" y="25" width="8" height="28" rx="4" fill="#08080A"/>
+<circle class="indev-intro-part indev-intro-d-bowl" cx="38.5" cy="39" r="10" stroke="#08080A" stroke-width="8"/>
+<rect class="indev-intro-part indev-intro-d-stem" x="44.5" y="11" width="8" height="42" rx="4" fill="#08080A"/>
+<rect class="indev-intro-part indev-intro-dot" x="11.5" y="11" width="8" height="8" rx="2" fill="#16A34A"/>
+</svg>
+<span style="font:700 28px Lora,Georgia,serif;color:#27473A">Inkling Diary</span><span style="font-size:14px">Goals and money, on one page</span><span role="status" style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Loading...</span>
+<span style="position:absolute;bottom:40px;font-size:13px">by Indev Digital</span>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>
